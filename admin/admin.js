@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const API_BASE = 'https://freakuensidb.vercel.app';
+  const API_BASE = '';
 
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, props = {}, ...kids) => {
@@ -177,7 +177,7 @@
       };
       return el('tr', {},
         el('td', { class: 'title-cell' },
-          row.mini_id ? el('img', { class: 'thumb', src: API_BASE + '/api/admin/media/' + row.mini_id, alt: '' }) : null,
+          row.mini_id ? el('img', { class: 'thumb', src: '/api/admin/media/' + row.mini_id, alt: '' }) : null,
           row[r.titleField]),
         r.summaryField ? el('td', {}, String(row[r.summaryField] ?? '')) : null,
         el('td', {}, row.epub_key ? el('span', { class: 'badge epub' }, 'EPUB') : '', row.contoh ? el('span', { class: 'badge contoh' }, 'contoh') : '', !row.published ? el('span', { class: 'badge off' }, 'tersembunyi') : ''),
@@ -273,7 +273,7 @@
     $('#dlg-error').textContent = '';
     buildFields($('#dlg-fields'), r.fields, row);
     if (r.upload) {
-      const prev = row && row.mini_id ? el('img', { class: 'preview', src: API_BASE + '/api/admin/media/' + row.mini_id, alt: 'Gambar saat ini' }) : null;
+      const prev = row && row.mini_id ? el('img', { class: 'preview', src: '/api/admin/media/' + row.mini_id, alt: 'Gambar saat ini' }) : null;
       $('#dlg-fields').prepend(el('label', {}, r.upload.label + (r.upload.wajib && !row ? ' *' : ''),
         prev, el('input', { type: 'file', name: 'gambar', id: 'f-gambar', accept: 'image/jpeg,image/png,image/webp' }),
         el('span', { class: 'help' }, row ? 'Pilih gambar baru hanya kalau ingin menggantinya. Gambar diperkecil otomatis dan disimpan di database.' : 'Gambar diperkecil otomatis dan disimpan di database. Maks. 8 MB.'),
@@ -416,7 +416,7 @@
         try { await api('POST', '/admin/produk/reorder', { ids }); renderProduk(); } catch (err) { toast(err.message, true); }
       };
       return el('tr', {},
-        el('td', { class: 'title-cell' }, p.gambar[0] ? el('img', { class: 'thumb', src: API_BASE + '/api/admin/media/' + p.gambar[0].mini, alt: '' }) : null, p.nama),
+        el('td', { class: 'title-cell' }, p.gambar[0] ? el('img', { class: 'thumb', src: '/api/admin/media/' + p.gambar[0].mini, alt: '' }) : null, p.nama),
         el('td', {}, KATEGORI_PRODUK[p.kategori] || p.kategori, p.subkategori ? ` · ${p.subkategori}` : ''),
         el('td', {}, `${p.varian.length} varian`, el('br'), el('small', { class: 'muted' }, `mulai ${rupiah(Math.min(...p.varian.map((v) => v.harga)))} · stok ${stok}`)),
         el('td', {}, stok === 0 ? el('span', { class: 'badge off' }, 'stok habis') : '', !p.published ? el('span', { class: 'badge off' }, 'tersembunyi') : ''),
@@ -463,7 +463,7 @@
     // gambar yang sudah ada
     const hapusGambar = new Set();
     const gambarAda = el('div', { class: 'img-grid' }, (p ? p.gambar : []).map((g) => {
-      const kotak = el('div', { class: 'img-item' }, el('img', { src: API_BASE + '/api/admin/media/' + g.mini, alt: 'Gambar produk' }),
+      const kotak = el('div', { class: 'img-item' }, el('img', { src: '/api/admin/media/' + g.mini, alt: 'Gambar produk' }),
         el('button', { class: 'btn small', type: 'button', onclick: () => {
           if (hapusGambar.has(g.id)) { hapusGambar.delete(g.id); kotak.classList.remove('dihapus'); } else { hapusGambar.add(g.id); kotak.classList.add('dihapus'); }
         } }, 'Hapus'));
