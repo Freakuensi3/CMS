@@ -1,0 +1,7 @@
+node_modules/
+.vite/
+tmp/
+*.bak
+.env
+.DS_Store
+cookies.txt

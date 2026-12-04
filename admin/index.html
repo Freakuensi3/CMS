@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CMS Frekuensi</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="panel" autocomplete="on">
+      <h1>CMS Frekuensi</h1>
+      <p class="muted">Masuk untuk mengelola Narasi, buku, musik, project, dan partnership.</p>
+      <label>Email<input name="email" type="email" autocomplete="username" required /></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+      <p class="form-error" id="login-error" role="alert"></p>
+      <button class="btn primary" type="submit">Masuk</button>
+    </form>
+  </section>
+
+  <div id="app-view" class="app" hidden>
+    <aside class="side">
+      <div class="brand">Frekuensi <small>CMS</small></div>
+      <nav id="nav" aria-label="Menu CMS"></nav>
+      <div class="side-foot">
+        <span id="who" class="muted"></span>
+        <a href="/api/public/karya" target="_blank" rel="noreferrer">Lihat data publik (JSON)</a>
+        <button class="btn" id="logout" type="button">Keluar</button>
+      </div>
+    </aside>
+    <main class="main" id="main">
+      <header class="main-head">
+        <h2 id="title"></h2>
+        <div class="head-actions"><button class="btn" id="add2" type="button" hidden></button><button class="btn primary" id="add" type="button" hidden>+ Tambah</button></div>
+      </header>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <dialog id="dlg">
+    <form id="dlg-form" method="dialog" novalidate>
+      <h3 id="dlg-title"></h3>
+      <div id="dlg-fields"></div>
+      <p class="form-error" id="dlg-error" role="alert"></p>
+      <div class="dlg-actions">
+        <button class="btn" type="button" id="dlg-cancel">Batal</button>
+        <button class="btn primary" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="epub-dlg" class="lebar"></dialog>
+  <dialog id="produk-dlg" class="lebar"></dialog>
+  <dialog id="pesanan-dlg" class="lebar"></dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
